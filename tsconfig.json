@@ -1,0 +1,18 @@
+{
+  "compilerOptions": {
+    "target": "ES2017",
+    "module": "none",
+    "lib": ["ES2017", "DOM"],
+    "strict": true,
+    "noImplicitAny": true,
+    "strictNullChecks": true,
+    "outDir": "./js",
+    "rootDir": "./js",
+    "sourceMap": true,
+    "removeComments": false,
+    "skipLibCheck": true,
+    "types": []
+  },
+  "include": ["js/app.ts"],
+  "exclude": ["node_modules"]
+}

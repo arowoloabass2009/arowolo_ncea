@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en-NZ">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <title>Sign In — Arowolo NCEA Mathematics</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,800;9..144,900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet"/>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg"/>
+  <link rel="stylesheet" href="css/styles.css"/>
+  <link rel="stylesheet" href="css/auth.css"/>
+</head>
+<body>
+<div class="auth-root">
+
+  <!-- ═══ Left Visual Panel ════════════════════════════════ -->
+  <div class="auth-visual">
+    <div class="math-symbols" aria-hidden="true">
+      <span class="math-sym" style="font-size:6rem;top:8%;left:6%;--dur:7s;--del:0s;">∫</span>
+      <span class="math-sym" style="font-size:3.5rem;top:28%;right:10%;--dur:5s;--del:1.2s;">Σ</span>
+      <span class="math-sym" style="font-size:4rem;top:55%;left:8%;--dur:8s;--del:0.5s;">∞</span>
+      <span class="math-sym" style="font-size:2.5rem;top:72%;right:14%;--dur:6s;--del:2s;">φ</span>
+      <span class="math-sym" style="font-size:3rem;bottom:12%;left:18%;--dur:7s;--del:1s;">λ</span>
+      <span class="math-sym" style="font-size:2rem;top:42%;left:60%;--dur:9s;--del:3s;">≈</span>
+    </div>
+
+    <div class="auth-visual-brand">
+      <a href="index.html" style="display:flex;align-items:center;gap:14px;">
+        <div class="auth-visual-logo">∑</div>
+        <div>
+          <div class="auth-visual-name">Arowolo NCEA<small>Mathematics · New Zealand</small></div>
+        </div>
+      </a>
+    </div>
+
+    <div class="auth-visual-content">
+      <div class="auth-visual-badge">🇳🇿 Welcome Back</div>
+      <h1 class="auth-visual-title">
+        Continue Your<br/>
+        <span>NCEA Maths</span><br/>
+        Journey
+      </h1>
+      <p class="auth-visual-desc">Your progress, practice sessions, and personal dashboard are waiting. Sign back in and keep moving towards Excellence.</p>
+
+      <!-- Quick stats -->
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:36px;">
+        <div style="background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);border-radius:12px;padding:18px;">
+          <div style="font-size:1.8rem;font-weight:900;color:var(--teal);font-family:var(--font-display);">97%</div>
+          <div style="font-size:.75rem;color:rgba(255,255,255,.55);margin-top:4px;font-weight:600;text-transform:uppercase;letter-spacing:.05em;">NCEA Pass Rate</div>
+        </div>
+        <div style="background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);border-radius:12px;padding:18px;">
+          <div style="font-size:1.8rem;font-weight:900;color:var(--gold);font-family:var(--font-display);">4,800+</div>
+          <div style="font-size:.75rem;color:rgba(255,255,255,.55);margin-top:4px;font-weight:600;text-transform:uppercase;letter-spacing:.05em;">NZ Students</div>
+        </div>
+        <div style="background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);border-radius:12px;padding:18px;">
+          <div style="font-size:1.8rem;font-weight:900;color:var(--teal);font-family:var(--font-display);">320+</div>
+          <div style="font-size:.75rem;color:rgba(255,255,255,.55);margin-top:4px;font-weight:600;text-transform:uppercase;letter-spacing:.05em;">Topics Available</div>
+        </div>
+        <div style="background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);border-radius:12px;padding:18px;">
+          <div style="font-size:1.8rem;font-weight:900;color:var(--gold);font-family:var(--font-display);">240+</div>
+          <div style="font-size:.75rem;color:rgba(255,255,255,.55);margin-top:4px;font-weight:600;text-transform:uppercase;letter-spacing:.05em;">NZ Schools</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="auth-nz-strip">
+      <span class="auth-nz-flag">🇳🇿</span>
+      <span>Aotearoa New Zealand · NCEA Curriculum · Privacy Act 2020</span>
+    </div>
+  </div>
+
+  <!-- ═══ Right Form Panel ══════════════════════════════════ -->
+  <div class="auth-form-panel">
+    <div class="auth-form-box">
+      <div class="auth-form-header">
+        <span class="badge badge-teal mb-12">👋 Welcome Back</span>
+        <h2>Sign In to Your Account</h2>
+        <p>Enter your email and password to access your maths dashboard.</p>
+      </div>
+
+      <!-- Error alert (hidden by default) -->
+      <div class="alert alert-danger" id="loginError" style="display:none;">
+        <span>⚠</span><span id="loginErrorMsg">Invalid email or password. Please try again.</span>
+      </div>
+
+      <form id="loginForm">
+        <div class="form-group">
+          <label class="form-label">Email Address <span class="req">*</span></label>
+          <div class="input-wrap">
+            <span class="input-icon">✉</span>
+            <input type="email" name="email" class="form-control" placeholder="your@email.co.nz"
+              data-validate="required|email" data-label="Email" autocomplete="email"/>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" style="display:flex;align-items:center;justify-content:space-between;">
+            <span>Password <span class="req">*</span></span>
+            <a href="forgot-password.html" style="font-size:.8rem;color:var(--teal-dark);font-weight:700;">Forgot password?</a>
+          </label>
+          <div class="input-wrap" style="position:relative;">
+            <span class="input-icon">🔒</span>
+            <input type="password" name="password" id="loginPassword" class="form-control"
+              placeholder="Your password"
+              data-validate="required" data-label="Password" autocomplete="current-password"/>
+            <button type="button" data-toggle-pw="loginPassword"
+              style="position:absolute;right:14px;top:50%;transform:translateY(-50%);background:none;border:none;cursor:pointer;font-size:1rem;">👁</button>
+          </div>
+        </div>
+
+        <div class="form-group" style="margin-bottom:28px;">
+          <label class="check-label">
+            <input type="checkbox" id="rememberMe"/>
+            <span>Keep me signed in on this device</span>
+          </label>
+        </div>
+
+        <button type="submit" class="btn btn-teal w-full btn-lg" id="loginBtn">
+          Sign In →
+        </button>
+      </form>
+
+      <div class="auth-divider"><span>or sign in as</span></div>
+
+      <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;">
+        <button class="social-btn" onclick="setQuickLogin('student')" style="flex-direction:column;padding:14px 8px;gap:6px;">
+          <span style="font-size:1.4rem;">🎓</span>
+          <span style="font-size:.75rem;font-weight:700;">Student</span>
+        </button>
+        <button class="social-btn" onclick="setQuickLogin('parent')" style="flex-direction:column;padding:14px 8px;gap:6px;">
+          <span style="font-size:1.4rem;">👨‍👩‍👧</span>
+          <span style="font-size:.75rem;font-weight:700;">Parent</span>
+        </button>
+        <button class="social-btn" onclick="setQuickLogin('teacher')" style="flex-direction:column;padding:14px 8px;gap:6px;">
+          <span style="font-size:1.4rem;">📚</span>
+          <span style="font-size:.75rem;font-weight:700;">Teacher</span>
+        </button>
+      </div>
+
+      <div class="auth-footer">
+        Don't have an account? <a href="signup.html">Sign up free →</a>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="js/app.js"></script>
+<script src="js/supabase.js"></script>
+<script>
+function setQuickLogin(role) {
+  const labels = { student:'student@demo.nz', parent:'parent@demo.nz', teacher:'teacher@demo.nz' };
+  document.querySelector('[name="email"]').value  = labels[role] || '';
+  document.querySelector('[name="password"]').value = 'Demo1234!';
+  window._toast.show('Demo credentials filled in. Press Sign In.', 'info');
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  const form = document.getElementById('loginForm');
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const errorDiv = document.getElementById('loginError');
+    const errorMsg = document.getElementById('loginErrorMsg');
+    errorDiv.style.display = 'none';
+
+    const result = FormValidator.validate(form);
+    if (!result.isValid) { FormValidator.showErrors(form, result.errors); return; }
+
+    const fd  = new FormData(form);
+    const btn = document.getElementById('loginBtn');
+    btn.textContent = 'Signing In…';
+    btn.classList.add('btn-loading');
+    btn.disabled = true;
+
+    try {
+      await SupabaseAuth.signIn(fd.get('email'), fd.get('password'));
+      window._toast.show('Welcome back! Redirecting…', 'success');
+      setTimeout(() => { window.location.href = 'dashboard.html'; }, 1200);
+    } catch (err) {
+      errorMsg.textContent = err.message || 'Invalid email or password.';
+      errorDiv.style.display = 'flex';
+      btn.textContent = 'Sign In →';
+      btn.classList.remove('btn-loading');
+      btn.disabled = false;
+    }
+  });
+});
+</script>
+</body>
+</html>

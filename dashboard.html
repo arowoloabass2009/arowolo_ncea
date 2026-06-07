@@ -1,0 +1,674 @@
+<!DOCTYPE html>
+<html lang="en-NZ">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <title>My Dashboard — Arowolo NCEA Mathematics</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,800;9..144,900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet"/>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg"/>
+  <link rel="stylesheet" href="css/styles.css"/>
+  <link rel="stylesheet" href="css/dashboard.css"/>
+</head>
+<body class="dashboard-root">
+
+<!-- ═══════════════════ SIDEBAR ══════════════════════════ -->
+<aside class="dash-sidebar" id="sidebar">
+
+  <div class="dash-sidebar-brand">
+    <a href="index.html" style="display:flex;align-items:center;gap:12px;text-decoration:none;">
+      <div class="dash-brand-logo">∑</div>
+    </a>
+    <div class="dash-brand-name">Arowolo <span>NCEA</span></div>
+    <div class="dash-brand-sub">Mathematics · New Zealand</div>
+  </div>
+
+  <nav class="dash-nav">
+
+    <div class="dash-nav-section">
+      <div class="dash-nav-heading">Overview</div>
+      <div class="dash-nav-item active" onclick="showPanel('overview')">
+        <span class="dash-nav-icon">🏠</span> Dashboard
+      </div>
+      <div class="dash-nav-item" onclick="showPanel('progress')">
+        <span class="dash-nav-icon">📈</span> My Progress
+        <span class="dash-nav-badge">Live</span>
+      </div>
+      <div class="dash-nav-item" onclick="showPanel('practice')">
+        <span class="dash-nav-icon">✏️</span> Practice Questions
+      </div>
+    </div>
+
+    <div class="dash-nav-section">
+      <div class="dash-nav-heading">NCEA Levels</div>
+      <div class="dash-nav-item" onclick="filterLevel('junior')">
+        <span class="dash-nav-icon">🏫</span> Junior Maths (Y9–10)
+      </div>
+      <div class="dash-nav-item" onclick="filterLevel('ncea1')">
+        <span class="dash-nav-icon">📗</span> NCEA Level 1
+      </div>
+      <div class="dash-nav-item" onclick="filterLevel('ncea2')">
+        <span class="dash-nav-icon">📘</span> NCEA Level 2
+      </div>
+      <div class="dash-nav-item" onclick="filterLevel('ncea3')">
+        <span class="dash-nav-icon">📙</span> NCEA Level 3
+      </div>
+      <div class="dash-nav-item" onclick="filterLevel('scholarship')">
+        <span class="dash-nav-icon">🌟</span> Scholarship
+      </div>
+    </div>
+
+    <div class="dash-nav-section">
+      <div class="dash-nav-heading">Maths Strands</div>
+      <div class="dash-nav-item" onclick="filterStrand('algebra')">
+        <span class="dash-nav-icon">📐</span> Algebra &amp; Functions
+      </div>
+      <div class="dash-nav-item" onclick="filterStrand('statistics')">
+        <span class="dash-nav-icon">📊</span> Statistics &amp; Probability
+      </div>
+      <div class="dash-nav-item" onclick="filterStrand('geometry')">
+        <span class="dash-nav-icon">📏</span> Geometry &amp; Trig
+      </div>
+      <div class="dash-nav-item" onclick="filterStrand('calculus')">
+        <span class="dash-nav-icon">∫</span> Calculus
+      </div>
+      <div class="dash-nav-item" onclick="filterStrand('number')">
+        <span class="dash-nav-icon">🔢</span> Number &amp; Measurement
+      </div>
+    </div>
+
+    <div class="dash-nav-section">
+      <div class="dash-nav-heading">Account</div>
+      <div class="dash-nav-item" onclick="showPanel('profile')">
+        <span class="dash-nav-icon">👤</span> My Profile
+      </div>
+      <div class="dash-nav-item" onclick="showPanel('achievements')">
+        <span class="dash-nav-icon">🏆</span> Achievements
+      </div>
+      <div class="dash-nav-item" onclick="showPanel('settings')">
+        <span class="dash-nav-icon">⚙️</span> Settings
+      </div>
+    </div>
+
+  </nav>
+
+  <div class="dash-sidebar-user">
+    <div class="dash-user-card">
+      <div class="dash-user-avatar" id="userAvatar">J</div>
+      <div>
+        <div class="dash-user-name" id="userName">Loading…</div>
+        <div class="dash-user-role" id="userRole">student</div>
+      </div>
+      <div class="dash-user-actions">
+        <button class="dash-icon-btn" title="Sign Out" onclick="SupabaseAuth.signOut()">⏻</button>
+      </div>
+    </div>
+  </div>
+
+</aside>
+
+<!-- ═══════════════════ MAIN CONTENT ════════════════════ -->
+<div class="dash-main">
+
+  <!-- Top Bar -->
+  <div class="dash-topbar">
+    <div class="dash-topbar-left">
+      <h1 id="topbarTitle">My Dashboard</h1>
+      <p id="topbarSub">Welcome back — here's your NCEA maths overview</p>
+    </div>
+    <div class="dash-topbar-right">
+      <div class="dash-search">
+        <span>🔍</span>
+        <input type="text" placeholder="Search topics, standards…" id="searchInput"/>
+      </div>
+      <a href="kyc.html" class="btn btn-outline btn-sm">Profile Setup</a>
+      <button class="btn btn-teal btn-sm" onclick="showPanel('practice')">+ Practice</button>
+    </div>
+  </div>
+
+  <!-- Dashboard Content -->
+  <div class="dash-content">
+
+    <!-- ══ OVERVIEW PANEL ══════════════════════════════════ -->
+    <div id="panel-overview">
+
+      <!-- KPI Cards -->
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-top">
+            <div>
+              <div class="kpi-val" data-counter="84">0</div>
+              <div class="kpi-label">Overall Progress %</div>
+            </div>
+            <div class="kpi-icon teal">📈</div>
+          </div>
+          <div class="kpi-change up">↑ +6% from last week</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-top">
+            <div>
+              <div class="kpi-val" data-counter="142">0</div>
+              <div class="kpi-label">Questions Answered</div>
+            </div>
+            <div class="kpi-icon gold">✏️</div>
+          </div>
+          <div class="kpi-change up">↑ +23 this week</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-top">
+            <div>
+              <div class="kpi-val" data-counter="91">0</div>
+              <div class="kpi-label">Accuracy %</div>
+            </div>
+            <div class="kpi-icon violet">🎯</div>
+          </div>
+          <div class="kpi-change up">↑ Merit range</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-top">
+            <div>
+              <div class="kpi-val" data-counter="7">0</div>
+              <div class="kpi-label">Day Streak 🔥</div>
+            </div>
+            <div class="kpi-icon coral">🔥</div>
+          </div>
+          <div class="kpi-change up">Keep it up!</div>
+        </div>
+      </div>
+
+      <!-- Two column layout -->
+      <div class="grid-2" style="gap:24px;margin-bottom:24px;">
+
+        <!-- Topic Progress -->
+        <div class="dash-panel">
+          <div class="dash-panel-header">
+            <h3>📐 Topic Mastery</h3>
+            <span class="badge badge-teal">NCEA Level 2</span>
+          </div>
+          <div class="dash-panel-body">
+            <div class="topic-row">
+              <span class="topic-name">Algebra</span>
+              <div class="topic-bar"><div class="topic-fill" style="width:88%;"></div></div>
+              <span class="topic-pct">88%</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">Statistics</span>
+              <div class="topic-bar"><div class="topic-fill" style="width:74%;"></div></div>
+              <span class="topic-pct">74%</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">Trigonometry</span>
+              <div class="topic-bar"><div class="topic-fill" style="width:61%;background:linear-gradient(90deg,#f5b731,#ffd166);"></div></div>
+              <span class="topic-pct" style="color:#a06d00;">61%</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">Calculus</span>
+              <div class="topic-bar"><div class="topic-fill" style="width:95%;"></div></div>
+              <span class="topic-pct">95%</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">Statistics L2</span>
+              <div class="topic-bar"><div class="topic-fill" style="width:52%;background:linear-gradient(90deg,#ff6b6b,#ff9999);"></div></div>
+              <span class="topic-pct" style="color:#b91c1c;">52%</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">Number &amp; Meas.</span>
+              <div class="topic-bar"><div class="topic-fill" style="width:80%;"></div></div>
+              <span class="topic-pct">80%</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Activity Feed -->
+        <div class="dash-panel">
+          <div class="dash-panel-header">
+            <h3>⚡ Recent Activity</h3>
+            <span class="badge badge-navy">Today</span>
+          </div>
+          <div class="dash-panel-body">
+            <div class="activity-item">
+              <div class="activity-dot teal">✓</div>
+              <div>
+                <div class="activity-text"><strong>Completed</strong> Quadratic Functions — 10/10 correct</div>
+                <div class="activity-time">2 hours ago</div>
+              </div>
+            </div>
+            <div class="activity-item">
+              <div class="activity-dot gold">📝</div>
+              <div>
+                <div class="activity-text"><strong>Practice Set</strong> NCEA L2 Algebra — 8/10 correct</div>
+                <div class="activity-time">3 hours ago</div>
+              </div>
+            </div>
+            <div class="activity-item">
+              <div class="activity-dot violet">🏆</div>
+              <div>
+                <div class="activity-text"><strong>Achievement unlocked:</strong> Calculus Master 🎉</div>
+                <div class="activity-time">Yesterday</div>
+              </div>
+            </div>
+            <div class="activity-item">
+              <div class="activity-dot teal">📊</div>
+              <div>
+                <div class="activity-text"><strong>Mock Exam</strong> NCEA L2 Statistics — Merit range (78%)</div>
+                <div class="activity-time">Yesterday</div>
+              </div>
+            </div>
+            <div class="activity-item">
+              <div class="activity-dot coral">⚠️</div>
+              <div>
+                <div class="activity-text"><strong>Flagged for review:</strong> Bivariate Data (3 errors)</div>
+                <div class="activity-time">2 days ago</div>
+              </div>
+            </div>
+            <div class="activity-item">
+              <div class="activity-dot gold">🎯</div>
+              <div>
+                <div class="activity-text"><strong>Goal set:</strong> Excellence in NCEA L2 by Nov 2026</div>
+                <div class="activity-time">2 days ago</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Achievement level summary + upcoming -->
+      <div class="grid-2" style="gap:24px;">
+
+        <!-- Achievement banner -->
+        <div class="dash-panel" style="background:linear-gradient(135deg,var(--navy) 0%,var(--navy-light) 100%);border:none;">
+          <div class="dash-panel-body" style="padding:28px;">
+            <div class="badge badge-teal mb-16">🎯 Current Achievement Level</div>
+            <div style="font-size:2.4rem;font-weight:900;color:#fff;font-family:var(--font-display);margin-bottom:8px;">
+              Merit <span style="color:var(--teal);">M</span>
+            </div>
+            <p style="color:rgba(255,255,255,.7);font-size:.9rem;margin-bottom:20px;">
+              You're scoring in the <strong style="color:var(--teal);">Merit range (75–84%)</strong> across your NCEA Level 2 maths assessments. Focus on Trigonometry and Statistics to push to Excellence.
+            </p>
+            <div style="background:rgba(255,255,255,.1);border-radius:var(--radius-sm);padding:14px;">
+              <div style="display:flex;justify-content:space-between;margin-bottom:6px;">
+                <span style="font-size:.78rem;color:rgba(255,255,255,.6);">Merit → Excellence gap</span>
+                <span style="font-size:.78rem;font-weight:700;color:var(--gold);">+9% needed</span>
+              </div>
+              <div style="height:6px;background:rgba(255,255,255,.15);border-radius:3px;overflow:hidden;">
+                <div style="width:84%;height:100%;background:linear-gradient(90deg,var(--teal),var(--teal-light));border-radius:3px;"></div>
+              </div>
+            </div>
+            <div style="margin-top:20px;">
+              <a href="#" class="btn btn-teal btn-sm">Start Excellence Pathway →</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Upcoming / Recommended -->
+        <div class="dash-panel">
+          <div class="dash-panel-header">
+            <h3>🗓 Recommended Next</h3>
+            <span class="badge badge-gold">AI Suggested</span>
+          </div>
+          <div class="dash-panel-body">
+
+            <div style="display:flex;flex-direction:column;gap:14px;">
+              <div style="display:flex;gap:14px;align-items:flex-start;padding:14px;background:rgba(0,201,167,.07);border:1px solid rgba(0,201,167,.2);border-radius:var(--radius-sm);">
+                <div style="font-size:1.5rem;">📊</div>
+                <div style="flex:1;">
+                  <div style="font-size:.88rem;font-weight:700;color:var(--navy);">Bivariate Data Analysis</div>
+                  <div style="font-size:.78rem;color:var(--text-muted);margin-top:2px;">NCEA L2 · Statistics · 15 questions</div>
+                  <div style="margin-top:8px;"><a href="#" class="btn btn-teal btn-xs">Start Practice</a></div>
+                </div>
+                <span class="badge badge-danger" style="flex-shrink:0;">Weak Area</span>
+              </div>
+
+              <div style="display:flex;gap:14px;align-items:flex-start;padding:14px;background:rgba(245,183,49,.07);border:1px solid rgba(245,183,49,.2);border-radius:var(--radius-sm);">
+                <div style="font-size:1.5rem;">📐</div>
+                <div style="flex:1;">
+                  <div style="font-size:.88rem;font-weight:700;color:var(--navy);">Sine &amp; Cosine Rules</div>
+                  <div style="font-size:.78rem;color:var(--text-muted);margin-top:2px;">NCEA L2 · Trigonometry · 12 questions</div>
+                  <div style="margin-top:8px;"><a href="#" class="btn btn-gold btn-xs">Start Practice</a></div>
+                </div>
+                <span class="badge badge-gold" style="flex-shrink:0;">Improve</span>
+              </div>
+
+              <div style="display:flex;gap:14px;align-items:flex-start;padding:14px;background:var(--surface-2);border:1px solid var(--border-light);border-radius:var(--radius-sm);">
+                <div style="font-size:1.5rem;">📝</div>
+                <div style="flex:1;">
+                  <div style="font-size:.88rem;font-weight:700;color:var(--navy);">L2 Maths External Mock Exam</div>
+                  <div style="font-size:.78rem;color:var(--text-muted);margin-top:2px;">90 min timed · 2023 past paper</div>
+                  <div style="margin-top:8px;"><a href="#" class="btn btn-outline btn-xs">Take Exam</a></div>
+                </div>
+                <span class="badge badge-sky" style="flex-shrink:0;">Exam Prep</span>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+
+      <!-- NCEA Standards table -->
+      <div class="dash-panel mt-24">
+        <div class="dash-panel-header">
+          <h3>📋 NCEA Achievement Standards — Level 2</h3>
+          <a href="#" class="btn btn-outline btn-xs">View All Standards</a>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Standard</th>
+                <th>Title</th>
+                <th>Credits</th>
+                <th>Type</th>
+                <th>Status</th>
+                <th>Score</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><span class="mono" style="font-size:.82rem;">AS91261</span></td>
+                <td>Apply algebraic methods in solving problems</td>
+                <td>4</td>
+                <td><span class="badge badge-navy" style="font-size:.68rem;">External</span></td>
+                <td><span class="badge badge-success">Merit</span></td>
+                <td><strong style="color:var(--emerald);">78%</strong></td>
+              </tr>
+              <tr>
+                <td><span class="mono" style="font-size:.82rem;">AS91267</span></td>
+                <td>Apply probability methods in solving problems</td>
+                <td>4</td>
+                <td><span class="badge badge-navy" style="font-size:.68rem;">External</span></td>
+                <td><span class="badge badge-teal">Achieved</span></td>
+                <td><strong style="color:var(--teal-dark);">65%</strong></td>
+              </tr>
+              <tr>
+                <td><span class="mono" style="font-size:.82rem;">AS91262</span></td>
+                <td>Apply calculus methods in solving problems</td>
+                <td>5</td>
+                <td><span class="badge badge-navy" style="font-size:.68rem;">External</span></td>
+                <td><span class="badge badge-success" style="background:rgba(16,185,129,.2);color:#065f46;">Excellence</span></td>
+                <td><strong style="color:#065f46;">93%</strong></td>
+              </tr>
+              <tr>
+                <td><span class="mono" style="font-size:.82rem;">AS91264</span></td>
+                <td>Use statistical methods to make an inference</td>
+                <td>4</td>
+                <td><span class="badge badge-violet" style="font-size:.68rem;">Internal</span></td>
+                <td><span class="badge badge-gold">In Progress</span></td>
+                <td><strong style="color:var(--gold-dark);">—</strong></td>
+              </tr>
+              <tr>
+                <td><span class="mono" style="font-size:.82rem;">AS91269</span></td>
+                <td>Apply systems of equations in solving problems</td>
+                <td>2</td>
+                <td><span class="badge badge-violet" style="font-size:.68rem;">Internal</span></td>
+                <td><span class="badge badge-success">Merit</span></td>
+                <td><strong style="color:var(--emerald);">80%</strong></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+    </div><!-- /panel-overview -->
+
+    <!-- ══ PROGRESS PANEL ══════════════════════════════════ -->
+    <div id="panel-progress" style="display:none;">
+      <div class="dash-panel">
+        <div class="dash-panel-header"><h3>📈 Detailed Progress</h3></div>
+        <div class="dash-panel-body">
+          <div class="alert alert-teal">📊 Detailed progress charts will appear here. Connect your Supabase project to see live data.</div>
+          <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px;margin-top:20px;">
+            <div class="stat-card"><div class="stat-icon teal">📐</div><div><div class="stat-value" data-counter="88">0</div><div class="stat-label">Algebra %</div></div></div>
+            <div class="stat-card"><div class="stat-icon gold">📊</div><div><div class="stat-value" data-counter="74">0</div><div class="stat-label">Statistics %</div></div></div>
+            <div class="stat-card"><div class="stat-icon violet">📏</div><div><div class="stat-value" data-counter="61">0</div><div class="stat-label">Geometry %</div></div></div>
+            <div class="stat-card"><div class="stat-icon teal">∫</div><div><div class="stat-value" data-counter="95">0</div><div class="stat-label">Calculus %</div></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══ PRACTICE PANEL ══════════════════════════════════ -->
+    <div id="panel-practice" style="display:none;">
+      <div class="dash-panel">
+        <div class="dash-panel-header"><h3>✏️ Practice Questions</h3><span class="badge badge-teal">NCEA Aligned</span></div>
+        <div class="dash-panel-body">
+          <div class="alert alert-info">🎯 Select a topic below to start a practice set. All questions are mapped to NZ achievement standards.</div>
+          <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px;margin-top:20px;" id="practiceTopics">
+            <!-- Topics populated by JS -->
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══ PROFILE PANEL ═══════════════════════════════════ -->
+    <div id="panel-profile" style="display:none;">
+      <div class="dash-panel">
+        <div class="dash-panel-header"><h3>👤 My Profile</h3><a href="kyc.html" class="btn btn-outline btn-sm">Edit Profile</a></div>
+        <div class="dash-panel-body">
+          <div style="display:grid;grid-template-columns:200px 1fr;gap:32px;align-items:flex-start;">
+            <div style="text-align:center;">
+              <div style="width:100px;height:100px;border-radius:50%;background:linear-gradient(135deg,var(--teal),var(--teal-dark));display:flex;align-items:center;justify-content:center;font-size:2.5rem;font-weight:900;color:var(--navy);font-family:var(--font-display);margin:0 auto 16px;" id="profileAvatar">J</div>
+              <div style="font-size:1rem;font-weight:800;color:var(--navy);" id="profileName">Loading…</div>
+              <div style="font-size:.82rem;color:var(--text-muted);margin-top:4px;" id="profileRole">Student</div>
+              <span class="badge badge-teal mt-12">NCEA Level 2</span>
+            </div>
+            <div>
+              <div class="grid-2" style="gap:16px;">
+                <div class="form-group"><label class="form-label">Email</label><div class="form-control" style="background:var(--bg);cursor:default;" id="profileEmail">—</div></div>
+                <div class="form-group"><label class="form-label">NZ Region</label><div class="form-control" style="background:var(--bg);cursor:default;">Auckland</div></div>
+                <div class="form-group"><label class="form-label">School</label><div class="form-control" style="background:var(--bg);cursor:default;">Auckland Grammar School</div></div>
+                <div class="form-group"><label class="form-label">NCEA Level</label><div class="form-control" style="background:var(--bg);cursor:default;">Level 2 (Year 12)</div></div>
+              </div>
+              <div class="alert alert-teal mt-16" style="margin-bottom:0;">
+                🎯 Target: <strong>Excellence</strong> in NCEA Level 2 Mathematics by November 2026
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══ ACHIEVEMENTS PANEL ══════════════════════════════ -->
+    <div id="panel-achievements" style="display:none;">
+      <div class="dash-panel">
+        <div class="dash-panel-header"><h3>🏆 Achievements</h3><span class="badge badge-gold">8 Unlocked</span></div>
+        <div class="dash-panel-body">
+          <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:16px;">
+            <div class="card card-sm" style="text-align:center;">
+              <div class="card-body" style="padding:20px;">
+                <div style="font-size:2.5rem;margin-bottom:10px;">🔥</div>
+                <div style="font-size:.88rem;font-weight:800;color:var(--navy);">7-Day Streak</div>
+                <div style="font-size:.75rem;color:var(--text-muted);margin-top:4px;">Practised 7 days in a row</div>
+              </div>
+            </div>
+            <div class="card card-sm" style="text-align:center;">
+              <div class="card-body" style="padding:20px;">
+                <div style="font-size:2.5rem;margin-bottom:10px;">🥇</div>
+                <div style="font-size:.88rem;font-weight:800;color:var(--navy);">Calculus Master</div>
+                <div style="font-size:.75rem;color:var(--text-muted);margin-top:4px;">Scored 90%+ in Calculus</div>
+              </div>
+            </div>
+            <div class="card card-sm" style="text-align:center;">
+              <div class="card-body" style="padding:20px;">
+                <div style="font-size:2.5rem;margin-bottom:10px;">💯</div>
+                <div style="font-size:.88rem;font-weight:800;color:var(--navy);">Perfect Score</div>
+                <div style="font-size:.75rem;color:var(--text-muted);margin-top:4px;">10/10 on a practice set</div>
+              </div>
+            </div>
+            <div class="card card-sm" style="text-align:center;">
+              <div class="card-body" style="padding:20px;">
+                <div style="font-size:2.5rem;margin-bottom:10px;">📚</div>
+                <div style="font-size:.88rem;font-weight:800;color:var(--navy);">100 Questions</div>
+                <div style="font-size:.75rem;color:var(--text-muted);margin-top:4px;">Answered 100 questions</div>
+              </div>
+            </div>
+            <div class="card card-sm" style="text-align:center;opacity:.4;">
+              <div class="card-body" style="padding:20px;">
+                <div style="font-size:2.5rem;margin-bottom:10px;">🏅</div>
+                <div style="font-size:.88rem;font-weight:800;color:var(--navy);">Merit Achiever</div>
+                <div style="font-size:.75rem;color:var(--text-muted);margin-top:4px;">Reach Merit in an assessment</div>
+              </div>
+            </div>
+            <div class="card card-sm" style="text-align:center;opacity:.4;">
+              <div class="card-body" style="padding:20px;">
+                <div style="font-size:2.5rem;margin-bottom:10px;">⭐</div>
+                <div style="font-size:.88rem;font-weight:800;color:var(--navy);">Excellence!</div>
+                <div style="font-size:.75rem;color:var(--text-muted);margin-top:4px;">Reach Excellence in any standard</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══ SETTINGS PANEL ══════════════════════════════════ -->
+    <div id="panel-settings" style="display:none;">
+      <div class="dash-panel">
+        <div class="dash-panel-header"><h3>⚙️ Account Settings</h3></div>
+        <div class="dash-panel-body">
+          <div style="max-width:500px;">
+            <div class="form-group">
+              <label class="form-label">Display Name</label>
+              <input type="text" class="form-control" id="settingsName" placeholder="Your display name"/>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Notification Preferences</label>
+              <div style="display:flex;flex-direction:column;gap:10px;margin-top:8px;">
+                <label class="check-label"><input type="checkbox" checked/> Weekly progress report via email</label>
+                <label class="check-label"><input type="checkbox" checked/> Achievement notifications</label>
+                <label class="check-label"><input type="checkbox"/> SMS reminders for practice sessions</label>
+                <label class="check-label"><input type="checkbox" checked/> Exam countdown reminders</label>
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Daily Practice Goal</label>
+              <select class="form-control form-select">
+                <option>5 questions per day</option>
+                <option selected>10 questions per day</option>
+                <option>20 questions per day</option>
+                <option>30 questions per day</option>
+              </select>
+            </div>
+            <button class="btn btn-teal" onclick="window._toast.show('Settings saved!','success')">Save Settings</button>
+            <button class="btn btn-outline" style="margin-left:12px;" onclick="SupabaseAuth.signOut()">Sign Out</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /dash-content -->
+
+</div><!-- /dash-main -->
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="js/app.js"></script>
+<script src="js/supabase.js"></script>
+<script>
+const panels = ['overview','progress','practice','profile','achievements','settings'];
+
+function showPanel(name) {
+  panels.forEach(p => {
+    const el = document.getElementById(`panel-${p}`);
+    if (el) el.style.display = (p === name) ? 'block' : 'none';
+  });
+  document.querySelectorAll('.dash-nav-item').forEach(item => item.classList.remove('active'));
+  // Update topbar
+  const titles = {
+    overview:     ['My Dashboard',       "Welcome back — here's your NCEA maths overview"],
+    progress:     ['My Progress',        'Detailed topic-by-topic progress tracking'],
+    practice:     ['Practice Questions', 'NCEA-aligned practice sets for every standard'],
+    profile:      ['My Profile',         'Your learning profile and personal details'],
+    achievements: ['Achievements',       'Badges and milestones you\'ve unlocked'],
+    settings:     ['Account Settings',   'Manage your preferences and notifications'],
+  };
+  const t = titles[name] || ['Dashboard', ''];
+  document.getElementById('topbarTitle').textContent = t[0];
+  document.getElementById('topbarSub').textContent   = t[1];
+  if (name === 'practice') buildPracticeTopics();
+}
+
+function filterLevel(level) {
+  window._toast.show(`Filtering for ${level.toUpperCase()} content…`, 'info');
+}
+
+function filterStrand(strand) {
+  window._toast.show(`Showing ${strand} topics…`, 'info');
+  showPanel('practice');
+}
+
+function buildPracticeTopics() {
+  const topics = [
+    { icon:'📐', title:'Quadratic Equations', level:'NCEA L2', count:15, color:'teal' },
+    { icon:'📊', title:'Bivariate Data',      level:'NCEA L2', count:12, color:'gold' },
+    { icon:'📏', title:'Sine & Cosine Rules', level:'NCEA L2', count:10, color:'violet' },
+    { icon:'∫',  title:'Differentiation',     level:'NCEA L3', count:18, color:'sky' },
+    { icon:'🔢', title:'Standard Form',       level:'NCEA L1', count:8,  color:'teal' },
+    { icon:'📐', title:'Simultaneous Eqns',   level:'NCEA L2', count:12, color:'gold' },
+    { icon:'📊', title:'Normal Distribution', level:'NCEA L3', count:14, color:'violet' },
+    { icon:'📏', title:'Geometric Proof',     level:'NCEA L1', count:9,  color:'coral' },
+  ];
+  const container = document.getElementById('practiceTopics');
+  if (!container) return;
+  container.innerHTML = topics.map(t => `
+    <div class="card card-sm" style="cursor:pointer;transition:var(--transition);"
+      onclick="window._toast.show('Starting: ${t.title}…','success')">
+      <div class="card-body">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;">
+          <div class="stat-icon ${t.color}" style="width:44px;height:44px;border-radius:10px;font-size:1.2rem;">${t.icon}</div>
+          <span class="badge badge-${t.color === 'sky' ? 'sky' : t.color === 'coral' ? 'danger' : t.color}">${t.level}</span>
+        </div>
+        <div style="font-size:.9rem;font-weight:800;color:var(--navy);margin-bottom:4px;">${t.title}</div>
+        <div style="font-size:.78rem;color:var(--text-muted);">${t.count} questions</div>
+        <div style="margin-top:12px;"><span class="btn btn-teal btn-xs">Start →</span></div>
+      </div>
+    </div>`).join('');
+}
+
+// Load user info
+document.addEventListener('DOMContentLoaded', async () => {
+  // Auth guard
+  await SupabaseAuth.requireAuth('login.html');
+
+  try {
+    const profile = await SupabaseAuth.getProfile();
+    if (profile) {
+      const name = `${profile.first_name || ''} ${profile.last_name || ''}`.trim() || 'Student';
+      const initial = name.charAt(0).toUpperCase();
+      document.getElementById('userName').textContent     = name;
+      document.getElementById('userAvatar').textContent   = initial;
+      document.getElementById('userRole').textContent     = profile.role || 'student';
+      document.getElementById('profileName').textContent  = name;
+      document.getElementById('profileAvatar').textContent= initial;
+      document.getElementById('profileRole').textContent  = profile.role || 'student';
+      document.getElementById('profileEmail').textContent = profile.email || '—';
+      document.getElementById('settingsName').value       = name;
+    }
+  } catch (e) {
+    // Demo mode fallback
+    document.getElementById('userName').textContent    = 'Demo Student';
+    document.getElementById('userAvatar').textContent  = 'D';
+    document.getElementById('profileName').textContent = 'Demo Student';
+    document.getElementById('profileAvatar').textContent = 'D';
+  }
+
+  // Mobile sidebar toggle
+  document.addEventListener('click', (e) => {
+    const sidebar = document.getElementById('sidebar');
+    if (!sidebar?.contains(e.target) && window.innerWidth < 900) {
+      sidebar?.classList.remove('open');
+    }
+  });
+});
+
+// Search handler
+document.getElementById('searchInput')?.addEventListener('input', debounce((e) => {
+  const query = e.target.value;
+  if (query.length > 2) {
+    window._toast.show(`Searching for: "${query}"…`, 'info', 2000);
+  }
+}, 400));
+</script>
+</body>
+</html>

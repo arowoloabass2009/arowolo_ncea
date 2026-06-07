@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en-NZ">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <title>Create Account — Arowolo NCEA Mathematics</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,800;9..144,900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet"/>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg"/>
+  <link rel="stylesheet" href="css/styles.css"/>
+  <link rel="stylesheet" href="css/auth.css"/>
+</head>
+<body>
+<div class="auth-root">
+
+  <!-- ═══ Left Visual Panel ════════════════════════════════ -->
+  <div class="auth-visual">
+    <!-- Floating maths symbols -->
+    <div class="math-symbols" aria-hidden="true">
+      <span class="math-sym" style="font-size:5rem;top:10%;left:8%;--dur:6s;--del:0s;">∑</span>
+      <span class="math-sym" style="font-size:3rem;top:22%;right:12%;--dur:7s;--del:1s;">π</span>
+      <span class="math-sym" style="font-size:4rem;top:50%;left:5%;--dur:5s;--del:2s;">∫</span>
+      <span class="math-sym" style="font-size:2.5rem;top:68%;right:8%;--dur:8s;--del:.5s;">√</span>
+      <span class="math-sym" style="font-size:3.5rem;bottom:18%;left:15%;--dur:6s;--del:1.5s;">θ</span>
+      <span class="math-sym" style="font-size:2rem;top:38%;left:55%;--dur:9s;--del:2.5s;">Δ</span>
+    </div>
+
+    <div class="auth-visual-brand">
+      <a href="index.html" style="display:flex;align-items:center;gap:14px;">
+        <div class="auth-visual-logo">∑</div>
+        <div>
+          <div class="auth-visual-name">Arowolo NCEA<small>Mathematics · New Zealand</small></div>
+        </div>
+      </a>
+    </div>
+
+    <div class="auth-visual-content">
+      <div class="auth-visual-badge">🎓 Join 4,800+ NZ Students</div>
+      <h1 class="auth-visual-title">
+        Your Path to<br/>
+        <span>Excellence</span><br/>
+        Starts Here
+      </h1>
+      <p class="auth-visual-desc">Create your free account and get instant access to NCEA-aligned maths practice, AI-powered solutions, and real-time progress tracking.</p>
+
+      <div class="auth-features">
+        <div class="auth-feature">
+          <div class="auth-feature-icon">📐</div>
+          <div class="auth-feature-text">
+            <strong>320+ NCEA Topics</strong>
+            <span>Junior to Level 3 Calculus — fully covered</span>
+          </div>
+        </div>
+        <div class="auth-feature">
+          <div class="auth-feature-icon">🧠</div>
+          <div class="auth-feature-text">
+            <strong>AI Step-by-Step Solutions</strong>
+            <span>Never get stuck on a problem again</span>
+          </div>
+        </div>
+        <div class="auth-feature">
+          <div class="auth-feature-icon">📊</div>
+          <div class="auth-feature-text">
+            <strong>Live Progress Dashboard</strong>
+            <span>Track Merit & Excellence achievement in real time</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="auth-nz-strip">
+      <span class="auth-nz-flag">🇳🇿</span>
+      <span>Built for Aotearoa New Zealand · NCEA-Aligned Curriculum</span>
+    </div>
+  </div>
+
+  <!-- ═══ Right Form Panel ══════════════════════════════════ -->
+  <div class="auth-form-panel">
+    <div class="auth-form-box">
+      <div class="auth-form-header">
+        <span class="badge badge-teal mb-12">Free Account · No Card Required</span>
+        <h2>Create Your Account</h2>
+        <p>Join New Zealand's smartest maths platform. Takes less than 2 minutes.</p>
+      </div>
+
+      <!-- Role selection -->
+      <div class="form-group">
+        <label class="form-label">I am a… <span class="req">*</span></label>
+        <div class="role-cards" id="roleCards">
+          <label class="role-card" onclick="selectRole(this,'student')">
+            <input type="radio" name="role" value="student"/>
+            <div class="role-card-icon">🎓</div>
+            <div class="role-card-label">Student</div>
+            <div class="role-card-sub">Year 9–13</div>
+          </label>
+          <label class="role-card" onclick="selectRole(this,'parent')">
+            <input type="radio" name="role" value="parent"/>
+            <div class="role-card-icon">👨‍👩‍👧</div>
+            <div class="role-card-label">Parent</div>
+            <div class="role-card-sub">/ Guardian</div>
+          </label>
+          <label class="role-card" onclick="selectRole(this,'teacher')">
+            <input type="radio" name="role" value="teacher"/>
+            <div class="role-card-icon">📚</div>
+            <div class="role-card-label">Teacher</div>
+            <div class="role-card-sub">Kaiako</div>
+          </label>
+        </div>
+      </div>
+
+      <form id="signupForm">
+        <input type="hidden" name="role" id="roleInput" value=""/>
+
+        <div class="grid-2">
+          <div class="form-group">
+            <label class="form-label">First Name <span class="req">*</span></label>
+            <input type="text" name="firstName" class="form-control" placeholder="Hemi"
+              data-validate="required" data-label="First Name"/>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Last Name <span class="req">*</span></label>
+            <input type="text" name="lastName" class="form-control" placeholder="Walker"
+              data-validate="required" data-label="Last Name"/>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Email Address <span class="req">*</span></label>
+          <div class="input-wrap">
+            <span class="input-icon">✉</span>
+            <input type="email" name="email" class="form-control" placeholder="hemi@school.ac.nz"
+              data-validate="required|email" data-label="Email"/>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">NZ Mobile Number</label>
+          <div class="input-wrap">
+            <span class="input-icon">📱</span>
+            <input type="tel" name="phone" class="form-control" placeholder="021 234 5678"
+              data-validate="nz_phone" data-label="Phone"/>
+          </div>
+          <span class="form-hint">Optional — used for SMS progress reminders</span>
+        </div>
+
+        <!-- Student-specific fields -->
+        <div id="studentFields">
+          <div class="form-group">
+            <label class="form-label">NCEA Level / Year Group <span class="req">*</span></label>
+            <select name="level" class="form-control form-select" data-validate="required" data-label="Level">
+              <option value="">Select your level…</option>
+              <option value="junior">Year 9 – Junior Maths</option>
+              <option value="junior">Year 10 – Junior Maths</option>
+              <option value="ncea1">Year 11 – NCEA Level 1</option>
+              <option value="ncea2">Year 12 – NCEA Level 2</option>
+              <option value="ncea3">Year 13 – NCEA Level 3</option>
+              <option value="ncea3">Year 13 – Scholarship</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">School Name</label>
+            <input type="text" name="school" class="form-control" placeholder="e.g. Auckland Grammar School"/>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">NZ Region <span class="req">*</span></label>
+          <select name="region" class="form-control form-select" data-validate="required" data-label="Region">
+            <option value="">Select your region…</option>
+            <option>Auckland</option>
+            <option>Bay of Plenty</option>
+            <option>Canterbury / Ōtautahi</option>
+            <option>Gisborne / Tairāwhiti</option>
+            <option>Hawke's Bay</option>
+            <option>Manawatū-Whanganui</option>
+            <option>Marlborough</option>
+            <option>Nelson / Tasman</option>
+            <option>Northland / Te Tai Tokerau</option>
+            <option>Otago</option>
+            <option>Southland</option>
+            <option>Taranaki</option>
+            <option>Waikato</option>
+            <option>Wellington / Te Whanganui-a-Tara</option>
+            <option>West Coast</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Password <span class="req">*</span></label>
+          <div class="input-wrap" style="position:relative;">
+            <span class="input-icon">🔒</span>
+            <input type="password" name="password" id="password" class="form-control"
+              placeholder="Min. 8 characters"
+              data-validate="required|password" data-label="Password"/>
+            <button type="button" data-toggle-pw="password"
+              style="position:absolute;right:14px;top:50%;transform:translateY(-50%);background:none;border:none;cursor:pointer;font-size:1rem;">👁</button>
+          </div>
+          <div class="pw-strength">
+            <div class="pw-strength-segs">
+              <div class="pw-strength-seg"></div>
+              <div class="pw-strength-seg"></div>
+              <div class="pw-strength-seg"></div>
+              <div class="pw-strength-seg"></div>
+              <div class="pw-strength-seg"></div>
+            </div>
+            <div class="pw-strength-label">Enter a password</div>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="check-label">
+            <input type="checkbox" id="termsCheck"/>
+            <span>I agree to the <a href="#" style="color:var(--teal-dark);font-weight:700;">Terms of Use</a> and
+            <a href="#" style="color:var(--teal-dark);font-weight:700;">Privacy Policy</a>, and consent to Arowolo NCEA processing my data in accordance with the NZ Privacy Act 2020.</span>
+          </label>
+        </div>
+
+        <button type="submit" class="btn btn-teal w-full btn-lg" id="signupBtn">
+          Create Free Account →
+        </button>
+      </form>
+
+      <div class="auth-footer">
+        Already have an account? <a href="login.html">Sign in here</a>
+      </div>
+    </div>
+  </div>
+
+</div><!-- /auth-root -->
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="js/app.js"></script>
+<script src="js/supabase.js"></script>
+<script>
+let selectedRole = '';
+
+function selectRole(card, role) {
+  document.querySelectorAll('.role-card').forEach(c => c.classList.remove('selected'));
+  card.classList.add('selected');
+  selectedRole = role;
+  document.getElementById('roleInput').value = role;
+  // Show/hide student-specific fields
+  document.getElementById('studentFields').style.display = (role === 'student') ? 'block' : 'none';
+}
+
+// Hide student fields by default
+document.addEventListener('DOMContentLoaded', () => {
+  document.getElementById('studentFields').style.display = 'none';
+
+  document.getElementById('signupForm').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const form = e.target;
+
+    if (!selectedRole) {
+      window._toast.show('Please select your role (Student, Parent, or Teacher).', 'error');
+      return;
+    }
+    if (!document.getElementById('termsCheck').checked) {
+      window._toast.show('Please agree to the Terms and Privacy Policy to continue.', 'error');
+      return;
+    }
+
+    const result = FormValidator.validate(form);
+    if (!result.isValid) { FormValidator.showErrors(form, result.errors); return; }
+
+    const fd   = new FormData(form);
+    const btn  = document.getElementById('signupBtn');
+    btn.textContent = 'Creating Account…';
+    btn.classList.add('btn-loading');
+    btn.disabled = true;
+
+    try {
+      await SupabaseAuth.signUp({
+        firstName:  fd.get('firstName'),
+        lastName:   fd.get('lastName'),
+        email:      fd.get('email'),
+        password:   fd.get('password'),
+        phone:      fd.get('phone') || null,
+        role:       selectedRole,
+        level:      fd.get('level')  || null,
+        school:     fd.get('school') || null,
+        region:     fd.get('region') || null,
+      });
+      window._toast.show('Account created! Redirecting to your profile setup…', 'success');
+      setTimeout(() => { window.location.href = 'kyc.html'; }, 1500);
+    } catch (err) {
+      window._toast.show('Sign-up failed: ' + err.message, 'error');
+      btn.textContent = 'Create Free Account →';
+      btn.classList.remove('btn-loading');
+      btn.disabled = false;
+    }
+  });
+});
+</script>
+</body>
+</html>

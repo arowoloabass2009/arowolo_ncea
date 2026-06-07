@@ -1,0 +1,15 @@
+{
+  "name": "arowolo-ncea",
+  "version": "1.0.0",
+  "description": "Arowolo NCEA Mathematics — New Zealand Maths Platform for Junior & Senior Students",
+  "scripts": {
+    "build": "tsc",
+    "dev": "lite-server",
+    "start": "lite-server",
+    "watch": "tsc --watch"
+  },
+  "devDependencies": {
+    "typescript": "^5.4.5",
+    "lite-server": "^2.6.1"
+  }
+}

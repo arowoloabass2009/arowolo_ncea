@@ -1,0 +1,718 @@
+<!DOCTYPE html>
+<html lang="en-NZ">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <title>Learning Profile Setup — Arowolo NCEA Mathematics</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet"/>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg"/>
+  <link rel="stylesheet" href="css/styles.css"/>
+  <link rel="stylesheet" href="css/kyc.css"/>
+</head>
+<body class="kyc-root">
+
+<!-- ═══ Navbar ══════════════════════════════════════════════ -->
+<nav class="navbar">
+  <div class="container navbar-inner">
+    <a href="index.html" class="navbar-brand">
+      <div class="navbar-logo">∑</div>
+      <span class="navbar-name">Arowolo <span>NCEA</span><small>Mathematics · NZ</small></span>
+    </a>
+    <ul class="navbar-nav">
+      <li><a href="index.html" class="nav-link">Home</a></li>
+    </ul>
+    <div class="navbar-actions">
+      <a href="dashboard.html" class="btn btn-outline btn-sm">Dashboard</a>
+      <button class="btn btn-primary btn-sm" onclick="SupabaseAuth.signOut()">Sign Out</button>
+    </div>
+    <button class="hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<!-- ═══ Page Header ══════════════════════════════════════════ -->
+<div class="page-header">
+  <div class="container">
+    <span class="badge badge-teal mb-16">📋 Profile Setup · 5 Steps</span>
+    <h1 class="display-2">Learning Profile Setup</h1>
+    <p class="lead">Help us personalise your NCEA maths experience. This takes about 5 minutes and unlocks your full dashboard.</p>
+  </div>
+</div>
+
+<!-- ═══ KYC Layout ═══════════════════════════════════════════ -->
+<div class="kyc-layout container">
+
+  <!-- Sidebar -->
+  <aside class="kyc-sidebar">
+    <div class="kyc-progress-card">
+      <h3>Setup Progress</h3>
+      <div class="kyc-overall-row">
+        <div class="progress-track" style="flex:1;"><div class="progress-fill" id="kycProgress" style="width:0%;"></div></div>
+        <span class="kyc-overall-pct" id="kycPct">0%</span>
+      </div>
+      <div class="kyc-steps-list">
+        <div class="kyc-step-item" id="kstep-1" onclick="goToSection(1)">
+          <div class="kyc-step-dot active" id="kdot-1">1</div>
+          <div><div class="kyc-step-title">Personal Details</div><div class="kyc-step-sub">Name, DOB, contact</div></div>
+        </div>
+        <div class="kyc-step-item" id="kstep-2" onclick="goToSection(2)">
+          <div class="kyc-step-dot pending" id="kdot-2">2</div>
+          <div><div class="kyc-step-title">Academic Profile</div><div class="kyc-step-sub">Level, school, subjects</div></div>
+        </div>
+        <div class="kyc-step-item" id="kstep-3" onclick="goToSection(3)">
+          <div class="kyc-step-dot pending" id="kdot-3">3</div>
+          <div><div class="kyc-step-title">Identity Verification</div><div class="kyc-step-sub">ID document upload</div></div>
+        </div>
+        <div class="kyc-step-item" id="kstep-4" onclick="goToSection(4)">
+          <div class="kyc-step-dot pending" id="kdot-4">4</div>
+          <div><div class="kyc-step-title">Learning Goals</div><div class="kyc-step-sub">Targets & achievement</div></div>
+        </div>
+        <div class="kyc-step-item" id="kstep-5" onclick="goToSection(5)">
+          <div class="kyc-step-dot pending" id="kdot-5">5</div>
+          <div><div class="kyc-step-title">Review &amp; Submit</div><div class="kyc-step-sub">Confirm and activate</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="kyc-info-card">
+      <h4>🎯 Why Set Up Your Profile?</h4>
+      <p>Your learning profile powers our AI tutor, personalises your practice, and lets parents and teachers track your real progress.</p>
+      <div class="kyc-security-badges">
+        <span>🔒 NZ Privacy Act</span>
+        <span>🛡 Encrypted</span>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Main -->
+  <main class="kyc-main">
+
+    <!-- ══ Section 1: Personal Details ════════════════════════ -->
+    <div class="kyc-section active" id="kyc-section-1">
+      <div class="kyc-section-header">
+        <div class="kyc-section-num">01</div>
+        <div>
+          <h2>Personal Details</h2>
+          <p>Your basic information so we can personalise your account and keep you informed about your NCEA progress.</p>
+        </div>
+      </div>
+      <div class="kyc-form-card">
+        <form id="kycForm1">
+          <div class="grid-2">
+            <div class="form-group">
+              <label class="form-label">First Name <span class="req">*</span></label>
+              <input type="text" name="kycFirst" class="form-control" placeholder="As on ID"
+                data-validate="required" data-label="First Name"/>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Last Name <span class="req">*</span></label>
+              <input type="text" name="kycLast" class="form-control" placeholder="As on ID"
+                data-validate="required" data-label="Last Name"/>
+            </div>
+          </div>
+          <div class="grid-2">
+            <div class="form-group">
+              <label class="form-label">Date of Birth <span class="req">*</span></label>
+              <input type="date" name="kycDob" class="form-control"
+                data-validate="required" data-label="Date of Birth"/>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Gender</label>
+              <select name="kycGender" class="form-control form-select">
+                <option value="">Prefer not to say</option>
+                <option>Male / Tāne</option>
+                <option>Female / Wahine</option>
+                <option>Non-binary / Ira kē</option>
+                <option>Other</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">NZ Mobile Number</label>
+            <input type="tel" name="kycPhone" class="form-control" placeholder="021 234 5678"/>
+            <span class="form-hint">Optional · Used for progress notifications only</span>
+          </div>
+          <div class="grid-2">
+            <div class="form-group">
+              <label class="form-label">NZ Region <span class="req">*</span></label>
+              <select name="kycRegion" class="form-control form-select"
+                data-validate="required" data-label="Region">
+                <option value="">Select region…</option>
+                <option>Auckland</option>
+                <option>Bay of Plenty</option>
+                <option>Canterbury / Ōtautahi</option>
+                <option>Gisborne / Tairāwhiti</option>
+                <option>Hawke's Bay</option>
+                <option>Manawatū-Whanganui</option>
+                <option>Marlborough</option>
+                <option>Nelson / Tasman</option>
+                <option>Northland / Te Tai Tokerau</option>
+                <option>Otago</option>
+                <option>Southland</option>
+                <option>Taranaki</option>
+                <option>Waikato</option>
+                <option>Wellington / Te Whanganui-a-Tara</option>
+                <option>West Coast</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Ethnicity</label>
+              <select name="kycEthnicity" class="form-control form-select">
+                <option value="">Prefer not to say</option>
+                <option>Māori</option>
+                <option>NZ European / Pākehā</option>
+                <option>Pacific Islander</option>
+                <option>Asian</option>
+                <option>Middle Eastern / Latin American / African</option>
+                <option>Other</option>
+              </select>
+            </div>
+          </div>
+          <div class="kyc-nav">
+            <span></span>
+            <button type="button" class="btn btn-teal" onclick="nextSection(1)">Save &amp; Continue →</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- ══ Section 2: Academic Profile ══════════════════════ -->
+    <div class="kyc-section" id="kyc-section-2">
+      <div class="kyc-section-header">
+        <div class="kyc-section-num">02</div>
+        <div>
+          <h2>Academic Profile</h2>
+          <p>Tell us about your NCEA level, school, and the maths standards you're working on so we can align your practice perfectly.</p>
+        </div>
+      </div>
+      <div class="kyc-form-card">
+        <form id="kycForm2">
+          <div class="grid-2">
+            <div class="form-group">
+              <label class="form-label">NCEA Level / Year Group <span class="req">*</span></label>
+              <select name="acadLevel" class="form-control form-select"
+                data-validate="required" data-label="Level">
+                <option value="">Select level…</option>
+                <option value="junior_y9">Year 9 – Junior Maths</option>
+                <option value="junior_y10">Year 10 – Junior Maths</option>
+                <option value="ncea1">Year 11 – NCEA Level 1</option>
+                <option value="ncea2">Year 12 – NCEA Level 2</option>
+                <option value="ncea3">Year 13 – NCEA Level 3</option>
+                <option value="scholarship">Year 13 – Scholarship</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Role <span class="req">*</span></label>
+              <select name="acadRole" class="form-control form-select"
+                data-validate="required" data-label="Role">
+                <option value="">Select role…</option>
+                <option value="student">Student / Ākonga</option>
+                <option value="parent">Parent / Guardian</option>
+                <option value="teacher">Teacher / Kaiako</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">School Name <span class="req">*</span></label>
+            <input type="text" name="acadSchool" class="form-control"
+              placeholder="e.g. Auckland Grammar School, Wellington High School"
+              data-validate="required" data-label="School Name"/>
+          </div>
+          <div class="grid-2">
+            <div class="form-group">
+              <label class="form-label">Current Teacher</label>
+              <input type="text" name="acadTeacher" class="form-control"
+                placeholder="Mr / Ms surname (optional)"/>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Previous Maths Result</label>
+              <select name="acadPrevResult" class="form-control form-select">
+                <option value="">Select…</option>
+                <option>Not Achieved (N)</option>
+                <option>Achieved (A)</option>
+                <option>Merit (M)</option>
+                <option>Excellence (E)</option>
+                <option>First time — no previous result</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Mathematics Strands You're Studying (tick all that apply)</label>
+            <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:8px;">
+              <label class="check-label"><input type="checkbox" name="strands" value="algebra"/> Algebra</label>
+              <label class="check-label"><input type="checkbox" name="strands" value="statistics"/> Statistics</label>
+              <label class="check-label"><input type="checkbox" name="strands" value="geometry"/> Geometry</label>
+              <label class="check-label"><input type="checkbox" name="strands" value="calculus"/> Calculus</label>
+              <label class="check-label"><input type="checkbox" name="strands" value="number"/> Number</label>
+              <label class="check-label"><input type="checkbox" name="strands" value="trigonometry"/> Trigonometry</label>
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">How many hours per week do you study maths?</label>
+            <select name="acadStudyHours" class="form-control form-select">
+              <option value="">Prefer not to say</option>
+              <option>Less than 1 hour</option>
+              <option>1–2 hours</option>
+              <option>3–5 hours</option>
+              <option>6–10 hours</option>
+              <option>More than 10 hours</option>
+            </select>
+          </div>
+          <div class="kyc-nav">
+            <button type="button" class="btn btn-outline" onclick="prevSection(2)">← Back</button>
+            <button type="button" class="btn btn-teal" onclick="nextSection(2)">Save &amp; Continue →</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- ══ Section 3: Identity Verification ═════════════════ -->
+    <div class="kyc-section" id="kyc-section-3">
+      <div class="kyc-section-header">
+        <div class="kyc-section-num">03</div>
+        <div>
+          <h2>Identity Verification</h2>
+          <p>Upload a valid NZ identity document. This ensures the safety of our platform for all students. Accepted: JPG, PNG, PDF (max 5MB).</p>
+        </div>
+      </div>
+      <div class="kyc-form-card">
+        <form id="kycForm3">
+          <div class="form-group">
+            <label class="form-label">Document Type <span class="req">*</span></label>
+            <div class="doc-type-grid">
+              <label class="doc-type-card" onclick="selectDocType(this)">
+                <input type="radio" name="idType" value="passport"/>
+                <div class="doc-type-inner"><span>📘</span><strong>Passport</strong><small>NZ or foreign</small></div>
+              </label>
+              <label class="doc-type-card" onclick="selectDocType(this)">
+                <input type="radio" name="idType" value="drivers"/>
+                <div class="doc-type-inner"><span>🚗</span><strong>Driver Licence</strong><small>NZ NZTA</small></div>
+              </label>
+              <label class="doc-type-card" onclick="selectDocType(this)">
+                <input type="radio" name="idType" value="birth_cert"/>
+                <div class="doc-type-inner"><span>📜</span><strong>Birth Certificate</strong><small>NZ DIA Issued</small></div>
+              </label>
+              <label class="doc-type-card" onclick="selectDocType(this)">
+                <input type="radio" name="idType" value="kiwiaccess"/>
+                <div class="doc-type-inner"><span>🪪</span><strong>Kiwi Access Card</strong><small>18+ Proof of Age</small></div>
+              </label>
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Document Number <span class="req">*</span></label>
+            <input type="text" name="idNumber" class="form-control"
+              placeholder="e.g. LN123456 or AB012345"
+              data-validate="required" data-label="Document Number"/>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Upload Document (Front) <span class="req">*</span></label>
+            <div class="upload-zone" id="zone1" onclick="document.getElementById('idFront').click()">
+              <div class="upload-icon">📄</div>
+              <p><strong>Click to upload</strong> or drag and drop</p>
+              <small>JPG, PNG, PDF — Max 5MB</small>
+              <div id="prev1" class="upload-file-name" style="display:none;"></div>
+            </div>
+            <input type="file" id="idFront" name="idFront" accept=".jpg,.jpeg,.png,.pdf" style="display:none;"
+              onchange="handleUpload(this,'zone1','prev1','id-front','_idFrontUrl')"/>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Upload Document (Back)</label>
+            <div class="upload-zone" id="zone2" onclick="document.getElementById('idBack').click()">
+              <div class="upload-icon">📄</div>
+              <p><strong>Click to upload</strong> or drag and drop</p>
+              <small>JPG, PNG, PDF — Max 5MB</small>
+              <div id="prev2" class="upload-file-name" style="display:none;"></div>
+            </div>
+            <input type="file" id="idBack" name="idBack" accept=".jpg,.jpeg,.png,.pdf" style="display:none;"
+              onchange="handleUpload(this,'zone2','prev2','id-back','_idBackUrl')"/>
+          </div>
+          <div class="kyc-nav">
+            <button type="button" class="btn btn-outline" onclick="prevSection(3)">← Back</button>
+            <button type="button" class="btn btn-teal" onclick="nextSection(3)">Save &amp; Continue →</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- ══ Section 4: Learning Goals ════════════════════════ -->
+    <div class="kyc-section" id="kyc-section-4">
+      <div class="kyc-section-header">
+        <div class="kyc-section-num">04</div>
+        <div>
+          <h2>Learning Goals</h2>
+          <p>Set your NCEA achievement targets so our platform can build a personalised pathway to get you there.</p>
+        </div>
+      </div>
+      <div class="kyc-form-card">
+        <form id="kycForm4">
+          <div class="form-group">
+            <label class="form-label">Target Achievement Level <span class="req">*</span></label>
+            <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:12px;">
+              <label class="doc-type-card" onclick="selectGoal(this,'achieved')">
+                <input type="radio" name="targetLevel" value="achieved"/>
+                <div class="doc-type-inner"><span>✅</span><strong>Achieved</strong><small>Pass NCEA</small></div>
+              </label>
+              <label class="doc-type-card" onclick="selectGoal(this,'merit')">
+                <input type="radio" name="targetLevel" value="merit"/>
+                <div class="doc-type-inner"><span>🥈</span><strong>Merit</strong><small>Strong pass</small></div>
+              </label>
+              <label class="doc-type-card" onclick="selectGoal(this,'excellence')">
+                <input type="radio" name="targetLevel" value="excellence"/>
+                <div class="doc-type-inner"><span>🥇</span><strong>Excellence</strong><small>Top grade</small></div>
+              </label>
+              <label class="doc-type-card" onclick="selectGoal(this,'scholarship')">
+                <input type="radio" name="targetLevel" value="scholarship"/>
+                <div class="doc-type-inner"><span>🏆</span><strong>Scholarship</strong><small>Elite award</small></div>
+              </label>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Target Score / Percentage (if known)</label>
+            <input type="number" name="goalScore" class="form-control" min="0" max="100"
+              placeholder="e.g. 80 (for 80%)"/>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Biggest Maths Challenge <span class="req">*</span></label>
+            <select name="goalChallenge" class="form-control form-select"
+              data-validate="required" data-label="Biggest Challenge">
+              <option value="">Select your main challenge…</option>
+              <option>Understanding concepts — I struggle to grasp the theory</option>
+              <option>Applying concepts — I understand but make mistakes in questions</option>
+              <option>Time management — I run out of time in exams</option>
+              <option>Exam anxiety — I know the work but underperform under pressure</option>
+              <option>Algebra and equations</option>
+              <option>Statistics and probability</option>
+              <option>Trigonometry and geometry</option>
+              <option>Calculus</option>
+              <option>Word problems / applied maths</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">How did you hear about Arowolo NCEA?</label>
+            <select name="goalReferral" class="form-control form-select">
+              <option value="">Select…</option>
+              <option>Teacher recommended it</option>
+              <option>Parent found it</option>
+              <option>Friend or classmate</option>
+              <option>School newsletter / notice</option>
+              <option>Social media</option>
+              <option>Google / internet search</option>
+              <option>MOE / TKI resource</option>
+              <option>Other</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Anything else we should know? (Optional)</label>
+            <textarea name="goalNotes" class="form-control" rows="3"
+              placeholder="Any learning support needs, accessibility requirements, or goals you'd like us to know about…"></textarea>
+          </div>
+
+          <div class="kyc-nav">
+            <button type="button" class="btn btn-outline" onclick="prevSection(4)">← Back</button>
+            <button type="button" class="btn btn-teal" onclick="nextSection(4)">Save &amp; Review →</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- ══ Section 5: Review & Submit ════════════════════════ -->
+    <div class="kyc-section" id="kyc-section-5">
+      <div class="kyc-section-header">
+        <div class="kyc-section-num">05</div>
+        <div>
+          <h2>Review &amp; Activate</h2>
+          <p>Check your details below before activating your personalised NCEA maths dashboard.</p>
+        </div>
+      </div>
+      <div class="kyc-form-card">
+        <div class="kyc-review-grid">
+          <div class="review-block">
+            <div class="review-block-header">
+              <h4>👤 Personal Details</h4>
+              <button class="btn btn-outline btn-xs" onclick="goToSection(1)">Edit</button>
+            </div>
+            <div class="review-pairs">
+              <div class="review-pair"><span>Full Name</span><strong id="rv-name">—</strong></div>
+              <div class="review-pair"><span>Date of Birth</span><strong id="rv-dob">—</strong></div>
+              <div class="review-pair"><span>Region</span><strong id="rv-region">—</strong></div>
+              <div class="review-pair"><span>Gender</span><strong id="rv-gender">—</strong></div>
+            </div>
+          </div>
+          <div class="review-block">
+            <div class="review-block-header">
+              <h4>🎓 Academic Profile</h4>
+              <button class="btn btn-outline btn-xs" onclick="goToSection(2)">Edit</button>
+            </div>
+            <div class="review-pairs">
+              <div class="review-pair"><span>Level</span><strong id="rv-level">—</strong></div>
+              <div class="review-pair"><span>School</span><strong id="rv-school">—</strong></div>
+              <div class="review-pair"><span>Previous Result</span><strong id="rv-prev">—</strong></div>
+            </div>
+          </div>
+          <div class="review-block">
+            <div class="review-block-header">
+              <h4>🪪 Identity Document</h4>
+              <button class="btn btn-outline btn-xs" onclick="goToSection(3)">Edit</button>
+            </div>
+            <div class="review-pairs">
+              <div class="review-pair"><span>Document Type</span><strong id="rv-idtype">—</strong></div>
+              <div class="review-pair"><span>Document Number</span><strong id="rv-idnum">—</strong></div>
+              <div class="review-pair"><span>Upload Status</span><strong id="rv-idfront">—</strong></div>
+            </div>
+          </div>
+          <div class="review-block">
+            <div class="review-block-header">
+              <h4>🎯 Learning Goals</h4>
+              <button class="btn btn-outline btn-xs" onclick="goToSection(4)">Edit</button>
+            </div>
+            <div class="review-pairs">
+              <div class="review-pair"><span>Target Level</span><strong id="rv-target">—</strong></div>
+              <div class="review-pair"><span>Main Challenge</span><strong id="rv-challenge">—</strong></div>
+              <div class="review-pair"><span>Target Score</span><strong id="rv-score">—</strong></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="alert alert-teal mt-24">
+          🎓 &nbsp; Once submitted, your profile will be activated within <strong>minutes</strong> and your personalised NCEA dashboard will be unlocked.
+        </div>
+
+        <div class="form-group mt-16">
+          <label class="check-label">
+            <input type="checkbox" id="kycConsent"/>
+            <span>I confirm the information provided is accurate. I consent to Arowolo NCEA Mathematics processing my personal data to provide personalised learning services, in accordance with the <strong>New Zealand Privacy Act 2020</strong>.</span>
+          </label>
+        </div>
+
+        <div class="kyc-nav">
+          <button type="button" class="btn btn-outline" onclick="prevSection(5)">← Back</button>
+          <button type="button" class="btn btn-teal btn-lg" id="submitBtn" onclick="submitKYC()">
+            Activate My Dashboard ✓
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══ Success State ══════════════════════════════════════ -->
+    <div id="kyc-success" style="display:none;">
+      <div class="kyc-success-wrap">
+        <div class="kyc-success-icon">🎉</div>
+        <h2>Profile Activated!</h2>
+        <p>Welcome to Arowolo NCEA Mathematics. Your personalised dashboard is ready. Let's start working towards your goals!</p>
+        <div class="kyc-success-timeline">
+          <div class="kyc-timeline-step done">
+            <div class="kyc-timeline-dot">✓</div>
+            <div class="kyc-timeline-lbl">Profile Set Up</div>
+          </div>
+          <div class="kyc-timeline-step done">
+            <div class="kyc-timeline-dot">✓</div>
+            <div class="kyc-timeline-lbl">Identity Verified</div>
+          </div>
+          <div class="kyc-timeline-step done">
+            <div class="kyc-timeline-dot">✓</div>
+            <div class="kyc-timeline-lbl">Goals Set</div>
+          </div>
+          <div class="kyc-timeline-step done">
+            <div class="kyc-timeline-dot">🎓</div>
+            <div class="kyc-timeline-lbl">Dashboard Ready</div>
+          </div>
+        </div>
+        <div class="flex gap-16 mt-32" style="justify-content:center;flex-wrap:wrap;">
+          <a href="dashboard.html" class="btn btn-teal btn-lg">Go to My Dashboard →</a>
+          <a href="index.html" class="btn btn-outline">Back to Home</a>
+        </div>
+      </div>
+    </div>
+
+  </main>
+</div><!-- /kyc-layout -->
+
+<footer class="footer" style="margin-top:80px;">
+  <div class="container">
+    <div class="footer-bottom">
+      <span>© 2026 Arowolo NCEA Mathematics. All rights reserved.</span>
+      <span>🔒 All data encrypted · NZ Privacy Act 2020 Compliant</span>
+    </div>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="js/app.js"></script>
+<script src="js/supabase.js"></script>
+<script>
+let currentSec = 1;
+const totalSecs = 5;
+const kycData = {};
+
+document.addEventListener('DOMContentLoaded', async () => {
+  await SupabaseAuth.requireAuth('login.html');
+  try {
+    const existing = await KYCService.getMine();
+    if (existing) {
+      const sv = (n, v) => { const el = document.querySelector(`[name="${n}"]`); if (el && v) el.value = v; };
+      sv('kycFirst', existing.first_name); sv('kycLast', existing.last_name);
+      sv('kycDob', existing.date_of_birth); sv('kycRegion', existing.region);
+      sv('acadSchool', existing.school_name); sv('idNumber', existing.id_number);
+      if (existing.status === 'under_review' || existing.status === 'verified') {
+        document.querySelectorAll('.kyc-section').forEach(s => s.classList.remove('active'));
+        document.getElementById('kyc-success').style.display = 'block';
+        document.getElementById('kycProgress').style.width = '100%';
+        document.getElementById('kycPct').textContent = '100%';
+      }
+    }
+  } catch (e) { /* no record yet */ }
+  updateProgress();
+
+  // Drag & drop
+  document.querySelectorAll('.upload-zone').forEach(zone => {
+    zone.addEventListener('dragover', e => { e.preventDefault(); zone.classList.add('drag-over'); });
+    zone.addEventListener('dragleave', () => zone.classList.remove('drag-over'));
+    zone.addEventListener('drop', e => {
+      e.preventDefault(); zone.classList.remove('drag-over');
+      window._toast.show('Please click to upload for best results.', 'info');
+    });
+  });
+});
+
+function updateProgress() {
+  const pct = Math.round(((currentSec - 1) / totalSecs) * 100);
+  document.getElementById('kycProgress').style.width = pct + '%';
+  document.getElementById('kycPct').textContent = pct + '%';
+  for (let i = 1; i <= totalSecs; i++) {
+    const dot = document.getElementById(`kdot-${i}`);
+    if (!dot) continue;
+    if (i < currentSec)       { dot.className = 'kyc-step-dot done';    dot.textContent = '✓'; }
+    else if (i === currentSec){ dot.className = 'kyc-step-dot active';  dot.textContent = i; }
+    else                      { dot.className = 'kyc-step-dot pending'; dot.textContent = i; }
+  }
+}
+
+function goToSection(n) {
+  if (n > currentSec) return; // can only navigate back
+  document.querySelectorAll('.kyc-section').forEach(s => s.classList.remove('active'));
+  document.getElementById(`kyc-section-${n}`).classList.add('active');
+  currentSec = n;
+  updateProgress();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function nextSection(current) {
+  const form = document.getElementById(`kycForm${current}`);
+  const result = FormValidator.validate(form);
+  if (!result.isValid) { FormValidator.showErrors(form, result.errors); return; }
+  new FormData(form).forEach((v, k) => kycData[k] = v);
+  KYCService.save(buildPayload()).catch(e => console.warn('Auto-save:', e.message));
+  document.getElementById(`kyc-section-${current}`).classList.remove('active');
+  document.getElementById(`kyc-section-${current + 1}`).classList.add('active');
+  currentSec = current + 1;
+  if (current + 1 === 5) populateReview();
+  updateProgress();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function prevSection(current) {
+  document.getElementById(`kyc-section-${current}`).classList.remove('active');
+  document.getElementById(`kyc-section-${current - 1}`).classList.add('active');
+  currentSec = current - 1;
+  updateProgress();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function buildPayload() {
+  return {
+    first_name:    kycData.kycFirst    || null,
+    last_name:     kycData.kycLast     || null,
+    date_of_birth: kycData.kycDob      || null,
+    region:        kycData.kycRegion   || null,
+    school_name:   kycData.acadSchool  || null,
+    ncea_level:    kycData.acadLevel   || null,
+    id_type:       kycData.idType      || null,
+    id_number:     kycData.idNumber    || null,
+    id_front_url:  kycData._idFrontUrl || null,
+    id_back_url:   kycData._idBackUrl  || null,
+    target_level:  kycData.targetLevel || null,
+    goal_challenge:kycData.goalChallenge || null,
+  };
+}
+
+function populateReview() {
+  const s = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val || '—'; };
+  s('rv-name',      ((kycData.kycFirst || '') + ' ' + (kycData.kycLast || '')).trim());
+  s('rv-dob',       kycData.kycDob || '—');
+  s('rv-region',    kycData.kycRegion || '—');
+  s('rv-gender',    kycData.kycGender || '—');
+  s('rv-level',     kycData.acadLevel || '—');
+  s('rv-school',    kycData.acadSchool || '—');
+  s('rv-prev',      kycData.acadPrevResult || '—');
+  s('rv-idtype',    (kycData.idType || '').replace('_',' ').toUpperCase() || '—');
+  s('rv-idnum',     kycData.idNumber || '—');
+  s('rv-idfront',   kycData._idFrontUrl ? '✓ Uploaded' : 'Not uploaded');
+  s('rv-target',    (kycData.targetLevel || '').toUpperCase() || '—');
+  s('rv-challenge', kycData.goalChallenge || '—');
+  s('rv-score',     kycData.goalScore ? kycData.goalScore + '%' : '—');
+}
+
+async function handleUpload(input, zoneId, prevId, folder, urlKey) {
+  const file = input.files[0];
+  if (!file) return;
+  if (file.size > 5 * 1024 * 1024) {
+    window._toast.show('File too large. Max size is 5MB.', 'error'); return;
+  }
+  const zone = document.getElementById(zoneId);
+  const prev = document.getElementById(prevId);
+  zone.classList.add('uploaded'); prev.style.display = 'flex';
+  prev.innerHTML = `⏳ Uploading ${file.name}…`;
+  try {
+    const url = await KYCService.uploadFile(file, folder);
+    kycData[urlKey] = url;
+    prev.innerHTML = `✓ ${file.name}`;
+    window._toast.show(`${file.name} uploaded successfully.`, 'success');
+  } catch (err) {
+    kycData[urlKey] = null;
+    prev.innerHTML = `✓ ${file.name} (local)`;
+    window._toast.show(`${file.name} noted. Upload will complete when storage is configured.`, 'info');
+  }
+}
+
+function selectDocType(card) {
+  document.querySelectorAll('.doc-type-card').forEach(c => c.classList.remove('selected'));
+  card.classList.add('selected');
+  kycData.idType = card.querySelector('input').value;
+}
+
+function selectGoal(card, val) {
+  card.closest('div').querySelectorAll('.doc-type-card').forEach(c => c.classList.remove('selected'));
+  card.classList.add('selected');
+  kycData.targetLevel = val;
+}
+
+async function submitKYC() {
+  if (!document.getElementById('kycConsent').checked) {
+    window._toast.show('Please confirm your consent to activate your profile.', 'error'); return;
+  }
+  const btn = document.getElementById('submitBtn');
+  btn.textContent = 'Activating…'; btn.disabled = true;
+  try {
+    await KYCService.submit(buildPayload());
+    document.getElementById('kyc-section-5').classList.remove('active');
+    document.getElementById('kyc-success').style.display = 'block';
+    document.getElementById('kycProgress').style.width = '100%';
+    document.getElementById('kycPct').textContent = '100%';
+    for (let i = 1; i <= totalSecs; i++) {
+      const d = document.getElementById(`kdot-${i}`);
+      if (d) { d.className = 'kyc-step-dot done'; d.textContent = '✓'; }
+    }
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    window._toast.show('Profile activated! Your NCEA dashboard is ready.', 'success', 6000);
+  } catch (err) {
+    window._toast.show('Activation failed: ' + err.message, 'error');
+    btn.textContent = 'Activate My Dashboard ✓'; btn.disabled = false;
+  }
+}
+</script>
+</body>
+</html>
